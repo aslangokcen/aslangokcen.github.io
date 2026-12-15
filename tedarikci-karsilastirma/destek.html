@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Destek · Support — Tedarikçi Karşılaştırma</title>
+<meta name="description" content="Tedarikçi Karşılaştırma (Supplier Compare) uygulaması için destek: şablon, sık sorulan sorular ve iletişim.">
+<style>
+  :root {
+    --kagit: #F4EFE4; --yuzey: #FFFCF5; --murekkep: #10393B; --ikincil: #4A6665;
+    --cizgi: #D8CFBD; --vurgu: #17696B; --altin: #8A6516; --isaret: #FFE9A8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --kagit: #0B1D1F; --yuzey: #12292B; --murekkep: #EAF1EC; --ikincil: #A3B8B3;
+      --cizgi: #2A4A4C; --vurgu: #5CC9C0; --altin: #E3BC5E; --isaret: #5A4A12;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--kagit); color: var(--murekkep);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 24px 20px 64px; }
+  header.ust { display: flex; align-items: center; gap: 14px; padding: 8px 0 18px; border-bottom: 1px solid var(--cizgi); }
+  header.ust svg { flex: none; width: 44px; height: 44px; color: var(--altin); }
+  header.ust .ad { font: 600 1.15rem/1.2 ui-serif, "New York", Georgia, "Times New Roman", serif; }
+  header.ust .alt { color: var(--ikincil); font-size: .9rem; }
+  nav.dil { margin: 14px 0 6px; font-size: .95rem; color: var(--ikincil); }
+  a { color: var(--vurgu); text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid var(--vurgu); outline-offset: 3px; border-radius: 3px; }
+  h1, h2, h3 { font-family: ui-serif, "New York", Georgia, "Times New Roman", serif; line-height: 1.25; }
+  h1 { font-size: 1.7rem; margin: 28px 0 4px; }
+  h2 { font-size: 1.2rem; margin: 30px 0 6px; }
+  h3 { font-size: 1.02rem; margin: 20px 0 2px; }
+  p, ul, ol { margin: 8px 0; }
+  ul, ol { padding-left: 1.3em; }
+  .ozet { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 12px; padding: 14px 16px; margin: 16px 0; }
+  .tablo { overflow-x: auto; margin: 10px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--cizgi); vertical-align: top; }
+  th { color: var(--ikincil); font-weight: 600; }
+  code { font: .92em ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 5px; padding: 0 4px; }
+  section + section { margin-top: 56px; padding-top: 8px; border-top: 1px solid var(--cizgi); }
+  mark.doldur { background: var(--isaret); color: inherit; padding: 0 4px; border-radius: 4px; }
+  .taslak { background: var(--isaret); border: 1px solid var(--altin); border-radius: 10px; padding: 10px 14px; margin: 16px 0 0; font-size: .95rem; }
+  footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--cizgi); color: var(--ikincil); font-size: .9rem; }
+  @media print { body { background: #fff; color: #000; } .taslak, nav.dil { display: none; } a { color: #000; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="ust">
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M24 9v30M15 40h18M9 15l30-4"/><circle cx="24" cy="9" r="2" fill="currentColor"/>
+      <path d="M9 15l-5 12h10zM39 11l-5 12h10z"/><path d="M4 27a5 5 0 0 0 10 0M34 23a5 5 0 0 0 10 0" fill="currentColor"/>
+    </svg>
+    <div>
+      <div class="ad">Tedarikçi Karşılaştırma</div>
+      <div class="alt" lang="en">Supplier Compare</div>
+    </div>
+  </header>
+
+  <nav class="dil" aria-label="Dil · Language"><a href="#tr">Türkçe</a> · <a href="#en" lang="en">English</a></nav>
+
+  <section id="tr" lang="tr">
+    <h1>Destek</h1>
+    <div class="ozet">
+      Tedarikçi Karşılaştırma, tedarikçi tekliflerini vadelerine göre bugünkü değere indirger, en uygun teklifi gösterir,
+      dövizli tekliflerde geçmiş kur hareketini bildirir ve teklifleri son alış fiyatınızla üç ayrı yöntemle kıyaslar.
+    </div>
+
+    <h2>Başlarken</h2>
+    <ol>
+      <li>Açılış ekranında <strong>Örnek şablonu kaydet</strong> ile Excel ya da CSV şablonunu alın.</li>
+      <li>Sütunları kendi ürün ve tekliflerinizle doldurun (ilk satır başlık satırıdır).</li>
+      <li>Dosyayı pencereye sürükleyip bırakın ya da <strong>Dosya seç</strong> ile açın. Dosyanız bir web adresindeyse
+        <strong>Adresten al</strong> ile https adresini yazın.</li>
+    </ol>
+    <p>Dosyanız hazır değilse <strong>Örnek veriyle dene</strong> ile uygulamayı hemen görebilirsiniz.</p>
+    <p>Dosya hazırlamak istemiyorsanız <strong>Elle gir</strong> ile ürünleri, tedarikçi tekliflerini ve ödeme koşullarını
+      doğrudan uygulamada yazabilirsiniz. Yazdıklarınız (taslak) yalnız cihazınızda ve cihaz yedeğinizde saklanır,
+      ağa gönderilmez; uygulamadaki <strong>Taslağı sil</strong> ile silinir.</p>
+
+    <h2>Şablon sütunları</h2>
+    <div class="tablo">
+      <table>
+        <thead><tr><th>Sütun</th><th>Zorunlu mu?</th><th>Açıklama</th></tr></thead>
+        <tbody>
+          <tr><td>Ürün Kodu</td><td>Evet</td><td>Ürünün kodu</td></tr>
+          <tr><td>Ürün Adı</td><td>Evet</td><td>Ürünün adı</td></tr>
+          <tr><td>Miktar · Birim</td><td>Hayır</td><td>Miktar boşsa 1 alınır; Birim ürünün temel birimidir</td></tr>
+          <tr><td>Tür</td><td>Hayır</td><td>ürün ya da hizmet; boşsa ürün</td></tr>
+          <tr><td>Son Alış Fiyatı · Son Alış Para Birimi · Son Alış Tarihi</td><td>Hayır</td><td>Son alış kıyası için</td></tr>
+          <tr><td>Tedarikçi N Adı</td><td>Hayır</td><td>Boşsa "Tedarikçi N" yazılır</td></tr>
+          <tr><td>Tedarikçi N Fiyat</td><td>Teklif için evet</td><td>Fiyatı boş olan teklif yok sayılır</td></tr>
+          <tr><td>Tedarikçi N Para Birimi</td><td>Hayır</td><td>TRY, USD, EUR, GBP, CNY; boşsa TRY</td></tr>
+          <tr><td>Tedarikçi N Vade</td><td>Hayır</td><td>Gün olarak; boş ya da "peşin" ise 0. Taksitli ödeme planı da yazılabilir (aşağıya bakın)</td></tr>
+          <tr><td>Tedarikçi N Birim</td><td>Hayır</td><td>Fiyatın birimi (ör. paket); boşsa ürünün birimi</td></tr>
+          <tr><td>Tedarikçi N Birim Çarpanı</td><td>Hayır</td><td>1 teklif birimi = kaç ürün birimi (ör. 1 paket = 25 kg için 25)</td></tr>
+          <tr><td>Tedarikçi N Miktar</td><td>Hayır</td><td>O teklifin kendi miktarı, teklif birimi cinsinden (ör. 20 adam-gün)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>N = 1, 2, 3 … Kaç tedarikçi sütun bloğu varsa uygulama kendisi bulur. İngilizce başlıklar da tanınır
+      (<span lang="en">Product Code, Supplier 1 Price</span> …).</p>
+
+    <h2>Sık sorulanlar</h2>
+
+    <h3>"1,125" gibi sayılar nasıl okunur?</h3>
+    <p>Excel'de sayı biçimli hücreler her zaman doğru okunur. Metin olarak yazılmış <code>1,125</code> gibi bir sayı
+      hem "bir virgül yüz yirmi beş" hem "bin yüz yirmi beş" olabilir. Uygulama önce dosyadaki diğer sayılara
+      (örneğin <code>12,5</code>), sonra CSV'nin ayırıcısına, en son cihazınızın bölge ayarına bakar ve kararını
+      okuma raporunda bildirir. Yanlışsa <strong>Ayarlar › Belirsiz sayılar</strong> bölümünden ondalık ayırıcıyı
+      seçebilirsiniz.</p>
+
+    <h3>Kur ve faiz nereden geliyor?</h3>
+    <p>Döviz satış kurları ve Türk lirası için 1 hafta repo oranı Türkiye Cumhuriyet Merkez Bankası'nın
+      (tcmb.gov.tr) herkese açık sayfalarından alınır. Döviz cinsinden oranları ve isterseniz TL oranını
+      <strong>Ayarlar</strong> bölümünden kendi finansman maliyetinize göre girebilirsiniz.</p>
+
+    <h3>İnternet yoksa ne olur?</h3>
+    <p>Son alınan veri "çevrimdışı" etiketiyle kullanılır. Hiç veri yoksa kuru ve oranı elle girerek devam
+      edebilirsiniz.</p>
+
+    <h3>Bugünkü değer nasıl hesaplanır?</h3>
+    <p>Basit yöntemde <code>fiyat ÷ (1 + oran × gün ÷ 365)</code>, bileşik yöntemde
+      <code>fiyat ÷ (1 + oran)^(gün ÷ 365)</code>. Dövizli teklif kendi para biriminin oranıyla indirgenir ve bugünkü
+      kurla Türk lirasına çevrilir. Yöntemi <strong>Ayarlar › Faiz yöntemi</strong> bölümünden seçersiniz.</p>
+
+    <h3>Kur riski göstergesi ne anlatır?</h3>
+    <p>Teklifin vadesi kadar geriye gidildiğinde kurun ne kadar değiştiğini gösterir. Geçmiş veriye dayalı bir
+      bilgidir, tahmin değildir.</p>
+
+    <h3>Taksitli ödeme planı nasıl yazılır?</h3>
+    <p><strong>Tedarikçi N Vade</strong> hücresine yazarsınız; her taksit kendi gününe göre bugüne indirgenir.</p>
+    <ul>
+      <li><code>%40 peşin + %30 90 gün + %30 180 gün</code>: açık plan (yüzdeler toplamı 100 olmalıdır).</li>
+      <li><code>%40 peşin + kalan 120 gün</code>: <code>kalan</code>, geri kalan payı anlatır.</li>
+      <li><code>30-60-90</code>: eşit taksitler (30, 60 ve 90. günde üçte bir); <code>12 taksit</code>: 30'ar gün arayla 12 eşit taksit.</li>
+      <li><code>60</code>, <code>60 gün</code> ya da <code>2 ay</code>: tek vade; boş ya da <code>peşin</code>: peşin.</li>
+    </ul>
+    <p>Aynı tedarikçinin peşin ve vadeli iki fiyatı varsa iki ayrı teklif olarak girilir.</p>
+
+    <h3>Birimler farklıysa ne olur?</h3>
+    <p>Teklifin birimi ürünün birimiyle aynı değilse fiyat ürünün birimine çevrilir. <strong>Birim Çarpanı</strong>
+      doluysa o kullanılır; boşsa yalnız aynı türden birimler (kg ve ton, metre ve santimetre, saat ve gün gibi)
+      hazır tabloyla çevrilir. Çevrilemeyen birimde (örneğin paket ve kg) tahmin yapılmaz: çarpan yazılmazsa teklif
+      kıyaslanmaz ve nedeni <strong>Hesaplanamayan / geçersiz teklifler</strong> bölümünde yazılır.
+      Saat, gün, hafta ve ay oranları <strong>Ayarlar › Emek çevrimi</strong> bölümünden değiştirilir (varsayılan 8 saat,
+      5 gün, 22 gün).</p>
+
+    <h3>Hizmet alımı nasıl girilir?</h3>
+    <p><strong>Tür</strong> sütununa <code>hizmet</code> yazın, <strong>Birim</strong> sütununa emek birimini (ör.
+      <code>adam-gün</code>) ve <strong>Miktar</strong> sütununa ihtiyacınızı yazın. Bir teklif kendi miktarını
+      öneriyorsa <strong>Tedarikçi N Miktar</strong> ve <strong>Tedarikçi N Birim</strong> doldurulur (ör. 20 adam-gün);
+      toplam o miktarla hesaplanır. Teklifler <strong>toplam bugünkü değere</strong> göre sıralanır.</p>
+
+    <h3>Son alış kıyasındaki üç yöntem nedir?</h3>
+    <p>Son alış fiyatı ürünün temel birimi başına kabul edilir; kıyas temel birim başınadır.</p>
+    <ul>
+      <li><strong>Olduğu gibi:</strong> son alış fiyatı bugünkü kurla Türk lirasına çevrilip teklifle kıyaslanır.</li>
+      <li><strong>Dolar bazında:</strong> son alış, alış günündeki kurla; teklif bugünkü kurla dolara çevrilir.</li>
+      <li><strong>Bugünkü değer bazında:</strong> son alış tutarı, alış gününden bugüne Merkez Bankası faiziyle
+        bugüne taşınır ve teklifin bugünkü değeriyle kıyaslanır.</li>
+    </ul>
+
+    <h3>Bir teklif neden "geçersiz" görünüyor?</h3>
+    <p>Fiyat sayı olarak okunamadığında, para birimi tanınmadığında ya da vade anlaşılamadığında (örneğin
+      <code>-30 gün</code>) teklif hesaba katılmaz ve nedeni <strong>Okuma raporu</strong>nda yazılır.</p>
+
+    <h3>Aynı tedarikçi farklı sütunlarda geçerse?</h3>
+    <p>Tedarikçiler ada göre birleştirilir; büyük-küçük harf ve boşluk farkları dikkate alınmaz.</p>
+
+    <h3>Dosyam açılmıyor</h3>
+    <ul>
+      <li>Eski <code>.xls</code> biçimi desteklenmez; dosyayı <code>.xlsx</code> ya da <code>.csv</code> olarak kaydedin.</li>
+      <li>İlk dolu satır başlık satırı olmalı; Ürün Kodu, Ürün Adı ve en az bir "Tedarikçi N Fiyat" sütunu gerekir.</li>
+      <li>50 MB'tan büyük dosyalar açılmaz. "Adresten al" yalnız https adreslerini kabul eder.</li>
+    </ul>
+
+    <h3>Dili nasıl değiştiririm?</h3>
+    <p><strong>Ayarlar › Dil</strong> bölümünden Sistem, Türkçe ya da English seçebilirsiniz; ekran anında yeni dilde çizilir. Araç çubuğundaki dişli düğmesi Ayarlar'ı açar.</p>
+
+    <h3>Sonuçları nasıl dışa aktarırım?</h3>
+    <p>Araç çubuğundaki <strong>Sonucu dışa aktar</strong> menüsünden CSV olarak kaydedebilir ya da paylaşabilirsiniz.</p>
+
+    <h2>Önemli not</h2>
+    <p>Uygulama yatırım ya da finansal tavsiye vermez. Hesaplar girdiğiniz verilere ve seçtiğiniz oranlara dayanır;
+      kur riski geçmiş veriye dayalı bir bilgidir.</p>
+
+    <h2>Sistem gereksinimi</h2>
+    <p>macOS 14 ya da üzeri · iOS ve iPadOS 17 ya da üzeri.</p>
+
+    <h2>İletişim</h2>
+    <p>Sorularınız ve sorun bildirimleriniz için: <a href="mailto:aslanserhatgokcen@gmail.com">aslanserhatgokcen@gmail.com</a></p>
+    <p><a href="gizlilik.html#tr">Gizlilik politikası</a></p>
+  </section>
+
+  <section id="en" lang="en">
+    <h1>Support</h1>
+    <div class="ozet">
+      Supplier Compare discounts supplier offers to present value according to their payment terms, shows the best
+      offer, reports the past exchange-rate movement for foreign-currency offers and compares offers with your last
+      purchase price in three different ways.
+    </div>
+
+    <h2>Getting started</h2>
+    <ol>
+      <li>On the opening screen, use <strong>Save sample template</strong> to get the Excel or CSV template.</li>
+      <li>Fill in the columns with your own products and offers (the first row is the header row).</li>
+      <li>Drag and drop the file onto the window or open it with <strong>Choose file</strong>. If the file is at a
+        web address, type the https address with <strong>Fetch from address</strong>.</li>
+    </ol>
+    <p>If your file is not ready, <strong>Try with sample data</strong> lets you see the app right away.</p>
+    <p>If you would rather not prepare a file, use <strong>Enter manually</strong> to type the products, supplier quotes
+      and payment terms directly in the app. What you type (the draft) is stored only on your device and in your device
+      backup and is never sent over the network; <strong>Delete draft</strong> in the app removes it.</p>
+
+    <h2>Template columns</h2>
+    <div class="tablo">
+      <table>
+        <thead><tr><th>Column</th><th>Required?</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Product Code</td><td>Yes</td><td>The product's code</td></tr>
+          <tr><td>Product Name</td><td>Yes</td><td>The product's name</td></tr>
+          <tr><td>Quantity · Unit</td><td>No</td><td>Quantity defaults to 1; Unit is the product's base unit</td></tr>
+          <tr><td>Type</td><td>No</td><td>product or service; empty means product</td></tr>
+          <tr><td>Last Purchase Price · Last Purchase Currency · Last Purchase Date</td><td>No</td><td>For the last purchase comparison</td></tr>
+          <tr><td>Supplier N Name</td><td>No</td><td>Defaults to "Supplier N"</td></tr>
+          <tr><td>Supplier N Price</td><td>Yes, for an offer</td><td>An offer with an empty price is ignored</td></tr>
+          <tr><td>Supplier N Currency</td><td>No</td><td>TRY, USD, EUR, GBP, CNY; defaults to TRY</td></tr>
+          <tr><td>Supplier N Term</td><td>No</td><td>In days; empty or "cash" means 0. An instalment payment plan can be written too (see below)</td></tr>
+          <tr><td>Supplier N Unit</td><td>No</td><td>The price's unit (e.g. pack); defaults to the product's unit</td></tr>
+          <tr><td>Supplier N Unit Factor</td><td>No</td><td>1 offer unit = how many product units (e.g. 25 for 1 pack = 25 kg)</td></tr>
+          <tr><td>Supplier N Quantity</td><td>No</td><td>The offer's own quantity in the offer's unit (e.g. 20 man-days)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>N = 1, 2, 3 … The app finds however many supplier column blocks there are. Turkish headers are recognised too.</p>
+
+    <h2>Frequently asked questions</h2>
+
+    <h3>How are numbers such as "1,125" read?</h3>
+    <p>Cells formatted as numbers in Excel are always read correctly. A number typed as text, such as
+      <code>1,125</code>, can mean either "one point one two five" or "one thousand one hundred twenty-five".
+      The app first looks at the other numbers in the file (for example <code>12,5</code>), then at the CSV
+      delimiter and finally at your device's region setting, and states its decision in the reading report.
+      If it is wrong, choose the decimal separator under <strong>Settings › Ambiguous numbers</strong>.</p>
+
+    <h3>Where do exchange rates and interest come from?</h3>
+    <p>Selling exchange rates and the 1-week repo rate for the Turkish lira are fetched from the public pages of
+      the Central Bank of the Republic of Türkiye (tcmb.gov.tr). You can enter the foreign-currency rates, and
+      the lira rate if you wish, according to your own financing cost under <strong>Settings</strong>.</p>
+
+    <h3>What happens without an internet connection?</h3>
+    <p>The most recently fetched data is used with an "offline" label. If there is no data at all, you can
+      continue by entering the exchange rate and the interest rate manually.</p>
+
+    <h3>How is present value calculated?</h3>
+    <p>With the simple method, <code>price ÷ (1 + rate × days ÷ 365)</code>; with the compound method,
+      <code>price ÷ (1 + rate)^(days ÷ 365)</code>. A foreign-currency offer is discounted with its own currency's
+      rate and converted to Turkish lira at today's exchange rate. Choose the method under
+      <strong>Settings › Interest method</strong>.</p>
+
+    <h3>What does the exchange-rate risk gauge show?</h3>
+    <p>How much the exchange rate changed over a past period as long as the offer's payment term. It is
+      information based on past data, not a forecast.</p>
+
+    <h3>How do I write an instalment payment plan?</h3>
+    <p>Write it in the <strong>Supplier N Term</strong> cell; each instalment is discounted to today by its own day.</p>
+    <ul>
+      <li><code>%40 cash + %30 90 days + %30 180 days</code>: an explicit plan (the percentages must add up to 100).</li>
+      <li><code>%40 cash + rest 120 days</code>: <code>rest</code> stands for the remaining share.</li>
+      <li><code>30-60-90</code>: equal instalments (one third on days 30, 60 and 90); <code>12 instalments</code>: twelve equal instalments 30 days apart.</li>
+      <li><code>60</code>, <code>60 days</code> or <code>2 months</code>: a single term; empty or <code>cash</code>: cash.</li>
+    </ul>
+    <p>If the same supplier has a cash price and a deferred price, enter them as two separate offers.</p>
+
+    <h3>What happens if the units differ?</h3>
+    <p>If an offer's unit differs from the product's unit, the price is converted to the product's unit. The
+      <strong>Unit Factor</strong> is used when filled in; otherwise only units of the same kind (kg and ton, metre
+      and centimetre, hour and day …) are converted with the built-in table. A unit that cannot be converted (for
+      example pack and kg) is never guessed: without a factor the offer is not compared and the reason is written in
+      <strong>Offers that could not be calculated / invalid offers</strong>. The hour, day, week and month ratios can be
+      changed under <strong>Settings › Labour conversion</strong> (default 8 hours, 5 days, 22 days).</p>
+
+    <h3>How do I enter a service purchase?</h3>
+    <p>Write <code>service</code> in the <strong>Type</strong> column, the labour unit (e.g.
+      <code>man-day</code>) in <strong>Unit</strong> and the amount you need in <strong>Quantity</strong>. If an offer
+      proposes its own quantity, fill in <strong>Supplier N Quantity</strong> and <strong>Supplier N Unit</strong>
+      (e.g. 20 man-days); the total is calculated with that quantity. Offers are ranked by
+      <strong>total present value</strong>.</p>
+
+    <h3>What are the three last purchase comparisons?</h3>
+    <p>The last purchase price is taken as per base unit of the product; the comparison is per base unit.</p>
+    <ul>
+      <li><strong>As is:</strong> the last purchase price is converted to Turkish lira at today's rate and
+        compared with the offer.</li>
+      <li><strong>On a US dollar basis:</strong> the last purchase is converted to dollars at the purchase-day
+        rate, the offer at today's rate.</li>
+      <li><strong>On a present-value basis:</strong> the last purchase amount is carried from the purchase day to
+        today with the Central Bank rate and compared with the offer's present value.</li>
+    </ul>
+
+    <h3>Why is an offer shown as "invalid"?</h3>
+    <p>When the price cannot be read as a number, the currency is not recognised or the payment term cannot be
+      understood (for example <code>-30 days</code>), the offer is left out of the calculation and the reason is
+      written in the <strong>Reading report</strong>.</p>
+
+    <h3>What if the same supplier appears in different columns?</h3>
+    <p>Suppliers are merged by name; differences in letter case and spacing are ignored.</p>
+
+    <h3>My file does not open</h3>
+    <ul>
+      <li>The old <code>.xls</code> format is not supported; save the file as <code>.xlsx</code> or <code>.csv</code>.</li>
+      <li>The first non-empty row must be the header row; Product Code, Product Name and at least one
+        "Supplier N Price" column are required.</li>
+      <li>Files larger than 50 MB are not opened. "Fetch from address" accepts https addresses only.</li>
+    </ul>
+
+    <h3>How do I change the language?</h3>
+    <p>Choose System, Türkçe or English under <strong>Settings › Language</strong>; the screen redraws in the new language at once. The gear button in the toolbar opens Settings.</p>
+
+    <h3>How do I export the results?</h3>
+    <p>Use the <strong>Export result</strong> menu in the toolbar to save or share them as CSV.</p>
+
+    <h2>Important note</h2>
+    <p>The app does not give investment or financial advice. Calculations rely on the data you enter and the rates
+      you choose; exchange-rate risk is information based on past data.</p>
+
+    <h2>System requirements</h2>
+    <p>macOS 14 or later · iOS and iPadOS 17 or later.</p>
+
+    <h2>Contact</h2>
+    <p>For questions and problem reports: <a href="mailto:aslanserhatgokcen@gmail.com">aslanserhatgokcen@gmail.com</a></p>
+    <p><a href="gizlilik.html#en">Privacy policy</a></p>
+  </section>
+
+  <footer>Tedarikçi Karşılaştırma · <span lang="en">Supplier Compare</span></footer>
+</main>
+</body>
+</html>
